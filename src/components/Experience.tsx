@@ -4,11 +4,15 @@ import { motion } from "framer-motion";
 import { useTheme } from "next-themes";
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
-import { BookOpen, ChevronLeft, ChevronRight, Globe, Layers, LayoutGrid, MessageSquare } from "lucide-react";
+import { BookOpen, ChevronLeft, ChevronRight, Globe, Layers, LayoutGrid, MapPin, MessageSquare, Terminal, Trophy } from "lucide-react";
 import { VerticalTimeline, VerticalTimelineElement } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
 
 const EXP_PILL_TONES = {
+  amber: {
+    pill: "bg-amber-100/90 text-amber-900 hover:bg-amber-200/80",
+    icon: "text-amber-600",
+  },
   sky: {
     pill: "bg-sky-100/90 text-sky-900 hover:bg-sky-200/80",
     icon: "text-sky-600",
@@ -50,6 +54,66 @@ function ExpPill({
 }
 
 const experiences = [
+  {
+    id: "hackathons",
+    year: "2026",
+    title: "Hackathon",
+    roles: [
+      {
+        subtitle: (
+          <>
+            Mini Hackathon Winner at{" "}
+            <ExpPill
+              href="https://www.linkedin.com/posts/daven-austhine-sumagang-368817339_aws-kiro-hackathon-ugcPost-7517402760066109440-92Qc/"
+              tone="amber"
+              icon={<Trophy className="w-3.5 h-3.5" />}
+            >
+              AWS: Building Beyond Vibe Coding
+            </ExpPill>
+          </>
+        ),
+        bullet: "Won the mini hackathon at DICT Cagayan de Oro using Kiro IDE's spec-driven workflow to ship a working prototype under the \"Everyday Problems, Practical Solutions\" theme."
+      },
+      {
+        subtitle: (
+          <>
+            Co-built{" "}
+            <ExpPill
+              href="https://routacagayan.vercel.app"
+              tone="amber"
+              icon={<MapPin className="w-3.5 h-3.5" />}
+            >
+              RoutaCagayan
+            </ExpPill>
+          </>
+        ),
+        bullet: "Built a mobile-first commuter web app in under 2 hours to help Cagayan de Oro commuters find the right jeepney route, boarding points, and directions."
+      }
+    ],
+    card: {
+      color: "bg-[#FDE68A]", // Pastel amber
+      items: [
+        {
+          desc: "Won the AWS Beyond Vibe Coding Mini Hackathon",
+          image: "/assets/experience/aws-kiro-win.jpg",
+          url: "dict-cdo · aws-kiro",
+          imagePosition: "object-center"
+        },
+        {
+          desc: "Built RoutaCagayan commuter map in 2 hours",
+          image: "/assets/experience/routacagayan-demo.jpg",
+          url: "routacagayan.vercel.app",
+          imagePosition: "object-center"
+        },
+        {
+          desc: "Prototyping spec-driven flows in Kiro IDE",
+          image: "/assets/experience/aws-kiro-coding.jpg",
+          url: "aws-student-builder-cdo",
+          imagePosition: "object-center"
+        }
+      ]
+    }
+  },
   {
     id: "academic",
     year: "2025-Present",
@@ -129,7 +193,18 @@ const experiences = [
         bullet: "Designed and developed the official web platform using Astro and TinaCMS to deliver an easily maintainable, lightweight portal for the IT student body."
       },
       {
-        subtitle: "Served as part of the event committee for the HACK-IT-ON 2026",
+        subtitle: (
+          <>
+            Served as part of the event committee for{" "}
+            <ExpPill
+              href="https://www.facebook.com/share/p/18rtnCBKq7/"
+              tone="violet"
+              icon={<Terminal className="w-3.5 h-3.5" />}
+            >
+              HACK-IT-ON 2026
+            </ExpPill>
+          </>
+        ),
         bullet: "Coordinated technical logistics and layouts under the \"CyberCity\" theme to execute a seamless multi-day hackathon."
       }
     ],
@@ -265,7 +340,7 @@ function MobileExperienceCard({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="font-mono font-bold tracking-tight text-[15px] sm:text-[20px] leading-[1.25] text-zinc-900 line-clamp-2"
+              className="font-mono font-bold tracking-tight text-[15px] sm:text-[20px] leading-[1.25] min-h-[2.5em] text-zinc-900 line-clamp-2"
             >
               {card.items[slideIndex]?.desc}
             </motion.h4>
@@ -356,7 +431,7 @@ function MobileExperienceCard({
                           alt="Project Highlight"
                           fill
                           sizes="(max-width: 640px) 90vw, 460px"
-                          className="object-cover object-top"
+                          className={`object-cover ${"imagePosition" in item && typeof item.imagePosition === "string" ? item.imagePosition : "object-top"}`}
                           draggable={false}
                         />
                       ) : (
@@ -496,7 +571,7 @@ export function Experience() {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="font-mono font-bold tracking-tight text-[20px] lg:text-[22px] leading-[1.25] text-zinc-900"
+                      className="font-mono font-bold tracking-tight text-[20px] lg:text-[22px] leading-[1.25] min-h-[2.5em] text-zinc-900 line-clamp-2"
                     >
                       {activeData.card.items[currentImageIndex]?.desc}
                     </motion.h4>
@@ -580,7 +655,7 @@ export function Experience() {
                                     src={item.image}
                                     alt="Project Highlight"
                                     fill
-                                    className="object-cover object-top"
+                                    className={`object-cover ${"imagePosition" in item && typeof item.imagePosition === "string" ? item.imagePosition : "object-top"}`}
                                     draggable={false}
                                   />
                                   {(item as any).hotspots && (item as any).hotspots.map((spot: any, idx: number) => (
@@ -641,6 +716,7 @@ export function Experience() {
               {experiences.map((exp, index) => {
                 const isActive = index === activeSection;
                 const theme = [
+                  { hex: "#FCD34D", darkHex: "#e8cf82", textClass: "text-amber-500 dark:text-[#f3d98b]" },
                   { hex: "#91BEE6", darkHex: "#aec5df", textClass: "text-sky-700 dark:text-[#aec5df]" },
                   { hex: "#C4B5FD", darkHex: "#b5adc6", textClass: "text-violet-700 dark:text-[#b5adc6]" },
                   { hex: "#A7F3D0", darkHex: "#b0c8bd", textClass: "text-emerald-700 dark:text-[#b0c8bd]" }
