@@ -1,5 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import { Code2, Layers, MapPin, Monitor, PencilLine, Server, Smartphone, Sparkles, Terminal } from "lucide-react";
 import { Github01Icon, Facebook02Icon, Linkedin02Icon, MailAtSign01Icon, Csv02Icon } from "hugeicons-react";
 
@@ -101,7 +101,7 @@ function AiToolStack() {
   ];
 
   return (
-    <span className="inline-flex items-center align-middle mr-1.5">
+    <span className="inline-flex items-center align-middle mx-0.5">
       {tools.map((tool) => (
         <span
           key={tool.name}
@@ -145,6 +145,18 @@ function SocialLink({
 }
 
 export function Intro() {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springConfig = { damping: 25, stiffness: 300 };
+  const springX = useSpring(x, springConfig);
+  const springY = useSpring(y, springConfig);
+
+  function handleMouseMove(event: React.MouseEvent<HTMLSpanElement>) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    x.set(event.clientX - rect.left);
+    y.set(event.clientY - rect.top);
+  }
+
   return (
     <section id="intro" className="w-full max-w-[620px] relative flex flex-col text-left px-1 sm:px-4 lg:px-0">
       <motion.div
@@ -164,15 +176,32 @@ export function Intro() {
           </p>
         </div>
 
-        <div className="space-y-4 text-[15.5px] sm:text-[17px] lg:text-[18px] leading-[1.9] sm:leading-[1.95] text-zinc-600 dark:text-zinc-300 mb-6 sm:mb-7">
+        <div className="w-full text-left space-y-4 text-[15.5px] sm:text-[17px] lg:text-[18px] leading-[1.9] sm:leading-[1.95] text-zinc-600 dark:text-zinc-300 mb-6 sm:mb-7">
           <p>
             I&apos;m a <BioPill tone="sky" icon={<Code2 className="w-3.5 h-3.5" />}>full-stack</BioPill> &amp;{" "}
             <BioPill tone="violet" icon={<Sparkles className="w-3.5 h-3.5" />}>UI/UX</BioPill> developer. I design and build{" "}
             <BioPill tone="mint" icon={<Monitor className="w-3.5 h-3.5" />}>web</BioPill>,{" "}
             <BioPill tone="peach" icon={<Smartphone className="w-3.5 h-3.5" />}>mobile apps</BioPill>, and{" "}
-            <BioPill tone="amber" icon={<Terminal className="w-3.5 h-3.5" />}>developer tools</BioPill>, and these days I&apos;m focused on{" "}
-            <AiToolStack />
-            <span className="font-semibold text-zinc-900 dark:text-white">generative AI</span>.
+            <BioPill tone="amber" icon={<Terminal className="w-3.5 h-3.5" />}>developer tools</BioPill> using{" "}
+            <AiToolStack /> while{" "}
+            <span
+              className="group relative inline-block cursor-crosshair font-semibold text-violet-500 dark:text-[#c4b5fd] transition-colors"
+              onMouseMove={handleMouseMove}
+            >
+              vibing with code
+              <motion.img
+                src="/assets/gifs/cattyping.gif"
+                alt="typing cat"
+                style={{
+                  x: springX,
+                  y: springY,
+                  translateX: "-50%",
+                  translateY: "calc(-100% + 6px)",
+                }}
+                className="pointer-events-none absolute left-0 top-0 z-50 w-[68px] [image-rendering:pixelated] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              />
+            </span>
+            .
           </p>
 
           <p>
@@ -182,7 +211,7 @@ export function Intro() {
           </p>
         </div>
 
-        <div className="flex gap-[16px] justify-center lg:justify-start items-center">
+        <div className="w-full flex gap-[16px] justify-start items-center">
           <SocialLink href="https://github.com/davenarchives" label="GitHub" colorClass="text-zinc-900 dark:text-zinc-100">
             <Github01Icon className="w-[28px] h-[28px]" />
           </SocialLink>

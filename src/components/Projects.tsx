@@ -262,7 +262,10 @@ export function Projects() {
                   ? "cursor-default"
                   : "cursor-pointer hover:opacity-100"
               }`}
-              style={{ transformStyle: "preserve-3d" }}
+              style={{
+                backfaceVisibility: "hidden",
+                WebkitBackfaceVisibility: "hidden",
+              }}
             >
               <div className="w-[260px] sm:w-[290px] lg:w-[315px] min-h-[370px] sm:min-h-[395px] lg:min-h-[410px] rounded-3xl overflow-hidden flex flex-col justify-between bg-white dark:bg-[#17171c] border border-black/8 dark:border-white/[0.09] shadow-xl shadow-black/5 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_20px_50px_rgba(0,0,0,0.65)] transition-shadow select-none">
                 <div>

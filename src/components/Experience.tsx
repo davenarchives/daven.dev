@@ -223,6 +223,183 @@ const experiences = [
   }
 ];
 
+function MobileExperienceCard({
+  card,
+}: {
+  card: (typeof experiences)[number]["card"];
+}) {
+  const [slideIndex, setSlideIndex] = useState(0);
+  const swipeStartX = useRef<number | null>(null);
+  const didSwipe = useRef(false);
+  const numItems = card.items.length;
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    swipeStartX.current = e.clientX;
+    didSwipe.current = false;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (swipeStartX.current === null || numItems === 0) return;
+    const deltaX = e.clientX - swipeStartX.current;
+    swipeStartX.current = null;
+
+    if (deltaX < -40) {
+      didSwipe.current = true;
+      setSlideIndex((prev) => (prev + 1) % numItems);
+    } else if (deltaX > 40) {
+      didSwipe.current = true;
+      setSlideIndex((prev) => (prev - 1 + numItems) % numItems);
+    }
+  };
+
+  return (
+    <div
+      className={`lg:hidden mt-6 w-full max-w-[460px] mx-auto aspect-square rounded-3xl p-5 flex flex-col justify-between shadow-sm overflow-hidden ${card.color}`}
+    >
+      {numItems > 0 ? (
+        <div className="relative w-full h-full flex flex-col justify-between pb-2">
+          {/* Title Area */}
+          <div className="mb-4 flex justify-start px-1 text-left">
+            <motion.h4
+              key={slideIndex}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="font-mono font-bold tracking-tight text-[15px] sm:text-[20px] leading-[1.25] text-zinc-900 line-clamp-2"
+            >
+              {card.items[slideIndex]?.desc}
+            </motion.h4>
+          </div>
+
+          {/* Carousel Area */}
+          <div
+            onPointerDown={handlePointerDown}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={() => {
+              swipeStartX.current = null;
+            }}
+            className="relative w-full flex-1 px-1 flex items-start pt-2 justify-center touch-pan-y select-none"
+          >
+            <div className="relative w-full aspect-[16/10]">
+              {card.items.map((item, i) => {
+                const diff = (i - slideIndex + numItems) % numItems;
+                const isActiveCard = diff === 0;
+                const itemLink =
+                  "link" in item && typeof item.link === "string"
+                    ? item.link
+                    : undefined;
+
+                return (
+                  <motion.div
+                    key={i}
+                    onClick={() => {
+                      if (didSwipe.current) {
+                        didSwipe.current = false;
+                        return;
+                      }
+                      if (isActiveCard && itemLink) {
+                        window.open(itemLink, "_blank");
+                      }
+                    }}
+                    animate={{
+                      zIndex: numItems - diff,
+                      scale: 1 - diff * 0.05,
+                      x: 0,
+                      y: diff * 10,
+                      opacity: 1 - diff * 0.15,
+                    }}
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    className={`absolute inset-0 flex flex-col rounded-xl overflow-hidden bg-white dark:bg-zinc-900 shadow-md ${isActiveCard ? (itemLink ? "cursor-pointer" : "cursor-grab") : "pointer-events-none"}`}
+                  >
+                    {/* macOS Window Chrome */}
+                    <div className="h-6 px-2.5 flex items-center gap-2 bg-zinc-100/95 dark:bg-zinc-800/95 shrink-0">
+                      <div className="flex items-center gap-1">
+                        <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
+                        <span className="w-2 h-2 rounded-full bg-[#ffbd2e]" />
+                        <span className="w-2 h-2 rounded-full bg-[#27c93f]" />
+                      </div>
+                      <div className="px-2 py-0.5 rounded-full bg-white dark:bg-zinc-900/90 text-[9px] font-mono text-zinc-500 dark:text-zinc-400 truncate max-w-[140px]">
+                        {item.url}
+                      </div>
+                      <div className="ml-auto flex items-center gap-0.5">
+                        <button
+                          type="button"
+                          aria-label="Previous preview"
+                          onPointerDown={(e) => e.stopPropagation()}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSlideIndex((prev) => (prev - 1 + numItems) % numItems);
+                          }}
+                          className="p-0.5 rounded text-zinc-500 hover:text-zinc-900 hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
+                        >
+                          <ChevronLeft className="w-3 h-3" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Next preview"
+                          onPointerDown={(e) => e.stopPropagation()}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSlideIndex((prev) => (prev + 1) % numItems);
+                          }}
+                          className="p-0.5 rounded text-zinc-500 hover:text-zinc-900 hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
+                        >
+                          <ChevronRight className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="relative flex-1 w-full overflow-hidden">
+                      {item.image ? (
+                        <Image
+                          src={item.image}
+                          alt="Project Highlight"
+                          fill
+                          sizes="(max-width: 640px) 90vw, 460px"
+                          className="object-cover object-top"
+                          draggable={false}
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <span className="opacity-50 font-bold">Image soon</span>
+                        </div>
+                      )}
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Dots indicator */}
+          <div className="mt-6 flex justify-center gap-2">
+            {card.items.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Show preview ${i + 1}`}
+                onClick={() => setSlideIndex(i)}
+                className={`h-2 rounded-full transition-all duration-300 ${i === slideIndex ? "w-6 bg-black dark:bg-white" : "w-2 bg-black/30 dark:bg-white/30 hover:bg-black/50"}`}
+              />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="w-full h-full flex flex-col">
+          <h4 className="font-mono font-bold tracking-tight text-[18px] sm:text-[20px] leading-[1.2] text-zinc-900 dark:text-white mb-6">
+            {card.items[0]?.desc}
+          </h4>
+          <div className="w-full flex-1 rounded-xl bg-black/10 dark:bg-black/20 flex items-center justify-center">
+            <span className="text-sm font-bold opacity-50 text-black dark:text-white">
+              More previews soon
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function Experience() {
   const { theme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -458,7 +635,7 @@ export function Experience() {
         </div>
 
         {/* Right Column: Experience Timeline */}
-        <div className="w-full max-w-[680px] relative flex flex-col justify-start px-0 text-left">
+        <div className="w-full max-w-[680px] mx-auto lg:mx-0 relative flex flex-col justify-start px-0 text-left">
           <div className="relative max-lg:[&_.vertical-timeline::before]:hidden max-lg:[&_.vertical-timeline-element-icon]:hidden max-lg:[&_.vertical-timeline-element-content]:!ml-0 max-lg:[&_.vertical-timeline-element-content]:!px-0 max-lg:[&_.vertical-timeline]:!px-0">
             <VerticalTimeline layout="1-column-left" lineColor={isDarkMode ? "#374151" : "#d1d5db"}>
               {experiences.map((exp, index) => {
@@ -473,7 +650,7 @@ export function Experience() {
                 return (
                   <div key={index} data-index={index} className="experience-item">
                     <VerticalTimelineElement
-                      className={`transition-all duration-500 ${isActive ? "opacity-100" : "opacity-30 grayscale blur-[1px]"}`}
+                      className={`transition-all duration-500 ${isActive ? "opacity-100" : "lg:opacity-30 lg:grayscale lg:blur-[1px]"}`}
                       contentStyle={{
                         background: 'transparent',
                         boxShadow: 'none',
@@ -503,22 +680,22 @@ export function Experience() {
 
                         {/* Mobile & Compact Desktop Year */}
                         <div className="xl:hidden mb-2">
-                          <span className={`font-mono font-semibold text-[12px] ${isActive ? "text-zinc-900 dark:text-white" : "text-zinc-500"}`}>
+                          <span className={`font-mono font-semibold text-[12px] ${isActive ? "text-zinc-900 dark:text-white" : "text-zinc-900 dark:text-white lg:text-zinc-500"}`}>
                             {exp.year.replace("-", " - ")}
                           </span>
                         </div>
 
-                        <h3 className={`font-mono text-[20px] lg:text-[24px] font-bold tracking-tight mb-3 leading-snug transition-colors ${isActive ? theme.textClass : "text-zinc-400 dark:text-zinc-600"}`}>
+                        <h3 className={`font-mono text-[20px] lg:text-[24px] font-bold tracking-tight mb-3 leading-snug transition-colors ${isActive ? theme.textClass : `${theme.textClass} lg:text-zinc-400 lg:dark:text-zinc-600`}`}>
                           {exp.title}
                         </h3>
 
                         <div className="space-y-6">
                           {exp.roles.map((role, rIndex) => (
                             <div key={rIndex}>
-                              <h4 className={`font-sans text-[15px] lg:text-[16px] font-semibold mb-1.5 ${isActive ? "text-zinc-900 dark:text-white" : "text-zinc-500 dark:text-zinc-500"}`}>
+                              <h4 className={`font-sans text-[15px] lg:text-[16px] font-semibold mb-1.5 ${isActive ? "text-zinc-900 dark:text-white" : "text-zinc-900 dark:text-white lg:text-zinc-500 lg:dark:text-zinc-500"}`}>
                                 {role.subtitle}
                               </h4>
-                              <p className={`font-sans text-[14px] lg:text-[15px] leading-relaxed ${isActive ? "text-zinc-600 dark:text-zinc-300" : "text-zinc-500 dark:text-zinc-600"}`}>
+                              <p className={`font-sans text-[14px] lg:text-[15px] leading-relaxed ${isActive ? "text-zinc-600 dark:text-zinc-300" : "text-zinc-600 dark:text-zinc-300 lg:text-zinc-500 lg:dark:text-zinc-600"}`}>
                                 • {role.bullet}
                               </p>
                             </div>
@@ -526,142 +703,8 @@ export function Experience() {
                         </div>
                       </div>
 
-                      {/* Mobile Card (Matching Web Design) */}
-                      {isActive && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          className={`lg:hidden mt-6 w-full max-w-[460px] aspect-square rounded-3xl p-5 flex flex-col justify-between shadow-sm overflow-hidden ${exp.card.color}`}
-                        >
-                          {exp.card.items.length > 0 ? (
-                            <div className="relative w-full h-full flex flex-col justify-between pb-2">
-                              {/* Title Area */}
-                              <div className="mb-4 flex justify-start px-1 text-left">
-                                <motion.h4
-                                  key={currentImageIndex}
-                                  initial={{ opacity: 0, y: 10 }}
-                                  animate={{ opacity: 1, y: 0 }}
-                                  transition={{ duration: 0.3 }}
-                                  className="font-mono font-bold tracking-tight text-[15px] sm:text-[20px] leading-[1.25] text-zinc-900 line-clamp-2"
-                                >
-                                  {exp.card.items[currentImageIndex]?.desc}
-                                </motion.h4>
-                              </div>
-
-                              {/* Carousel Area */}
-                              <div className="relative w-full flex-1 px-1 flex items-start pt-2 justify-center">
-                                <div className="relative w-full aspect-[16/10]">
-                                  {exp.card.items.map((item, i) => {
-                                    const numItems = exp.card.items.length;
-                                    const diff = (i - currentImageIndex + numItems) % numItems;
-                                    const isActiveCard = diff === 0;
-
-                                    return (
-                                      <motion.div
-                                        key={i}
-                                        drag={isActiveCard ? "x" : false}
-                                        dragConstraints={{ left: 0, right: 0 }}
-                                        onDragEnd={(e, { offset }) => {
-                                          if (offset.x < -40) setCurrentImageIndex((prev) => (prev + 1) % numItems);
-                                          if (offset.x > 40) setCurrentImageIndex((prev) => (prev - 1 + numItems) % numItems);
-                                        }}
-                                        onClick={() => {
-                                          if (isActiveCard && (item as any).link) {
-                                            window.open((item as any).link, '_blank');
-                                          }
-                                        }}
-                                        animate={{
-                                          zIndex: numItems - diff,
-                                          scale: 1 - diff * 0.05,
-                                          x: 0,
-                                          y: diff * 10,
-                                          opacity: 1 - diff * 0.15,
-                                        }}
-                                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                                        className={`absolute inset-0 flex flex-col rounded-xl overflow-hidden bg-white dark:bg-zinc-900 shadow-md ${isActiveCard ? ((item as any).link ? 'cursor-pointer active:cursor-grabbing' : 'cursor-grab active:cursor-grabbing') : 'pointer-events-none'}`}
-                                      >
-                                        {/* macOS Window Chrome */}
-                                        <div className="h-6 px-2.5 flex items-center gap-2 bg-zinc-100/95 dark:bg-zinc-800/95 shrink-0">
-                                          <div className="flex items-center gap-1">
-                                            <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
-                                            <span className="w-2 h-2 rounded-full bg-[#ffbd2e]" />
-                                            <span className="w-2 h-2 rounded-full bg-[#27c93f]" />
-                                          </div>
-                                          <div className="px-2 py-0.5 rounded-full bg-white dark:bg-zinc-900/90 text-[9px] font-mono text-zinc-500 dark:text-zinc-400 truncate max-w-[140px]">
-                                            {item.url}
-                                          </div>
-                                          <div className="ml-auto flex items-center gap-0.5">
-                                            <button
-                                              type="button"
-                                              aria-label="Previous preview"
-                                              onPointerDown={(e) => e.stopPropagation()}
-                                              onClick={(e) => {
-                                                e.stopPropagation();
-                                                setCurrentImageIndex((prev) => (prev - 1 + numItems) % numItems);
-                                              }}
-                                              className="p-0.5 rounded text-zinc-500 hover:text-zinc-900 hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
-                                            >
-                                              <ChevronLeft className="w-3 h-3" />
-                                            </button>
-                                            <button
-                                              type="button"
-                                              aria-label="Next preview"
-                                              onPointerDown={(e) => e.stopPropagation()}
-                                              onClick={(e) => {
-                                                e.stopPropagation();
-                                                setCurrentImageIndex((prev) => (prev + 1) % numItems);
-                                              }}
-                                              className="p-0.5 rounded text-zinc-500 hover:text-zinc-900 hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
-                                            >
-                                              <ChevronRight className="w-3 h-3" />
-                                            </button>
-                                          </div>
-                                        </div>
-
-                                        <div className="relative flex-1 w-full overflow-hidden">
-                                          {item.image ? (
-                                            <Image
-                                              src={item.image}
-                                              alt="Project Highlight"
-                                              fill
-                                              className="object-cover object-top"
-                                              draggable={false}
-                                            />
-                                          ) : (
-                                            <div className="w-full h-full flex items-center justify-center">
-                                              <span className="opacity-50 font-bold">Image soon</span>
-                                            </div>
-                                          )}
-                                        </div>
-                                      </motion.div>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-
-                              {/* Dots indicator */}
-                              <div className="mt-6 flex justify-center gap-2">
-                                {exp.card.items.map((_, i) => (
-                                  <button
-                                    key={i}
-                                    onClick={() => setCurrentImageIndex(i)}
-                                    className={`h-2 rounded-full transition-all duration-300 ${i === currentImageIndex ? "w-6 bg-black dark:bg-white" : "w-2 bg-black/30 dark:bg-white/30 hover:bg-black/50"}`}
-                                  />
-                                ))}
-                              </div>
-                            </div>
-                          ) : (
-                            <div className="w-full h-full flex flex-col">
-                              <h4 className="font-mono font-bold tracking-tight text-[18px] sm:text-[20px] leading-[1.2] text-zinc-900 dark:text-white mb-6">
-                                {exp.card.items[0]?.desc}
-                              </h4>
-                              <div className="w-full flex-1 rounded-xl bg-black/10 dark:bg-black/20 flex items-center justify-center">
-                                <span className="text-sm font-bold opacity-50 text-black dark:text-white">More previews soon</span>
-                              </div>
-                            </div>
-                          )}
-                        </motion.div>
-                      )}
+                      {/* Mobile Card (Always mounted on mobile to prevent scroll teleporting) */}
+                      <MobileExperienceCard card={exp.card} />
                     </VerticalTimelineElement>
                   </div>
                 );
