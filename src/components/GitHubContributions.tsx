@@ -191,12 +191,12 @@ export function GitHubContributions() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 font-mono font-light text-xs uppercase tracking-widest">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 font-mono font-light text-xs tracking-wide">
             {hovered ? (
               <span className="text-zinc-900 dark:text-zinc-100">
                 {hovered.count}{" "}
                 {hovered.count === 1 ? "contribution" : "contributions"} ·{" "}
-                {formatUtcDate(hovered.date)}
+                {formatUtcDate(hovered.date).toLowerCase()}
               </span>
             ) : (
               <span className="text-zinc-500 dark:text-zinc-400">
@@ -207,7 +207,7 @@ export function GitHubContributions() {
             )}
 
             <div className="flex items-center gap-2 text-[10px] text-zinc-400 dark:text-zinc-500">
-              <span>Less</span>
+              <span>less</span>
               <div className="flex items-center gap-1">
                 {([0, 1, 2, 3, 4] as const).map((level) => (
                   <span
@@ -218,7 +218,7 @@ export function GitHubContributions() {
                   </span>
                 ))}
               </div>
-              <span>More</span>
+              <span>more</span>
             </div>
           </div>
         </>
