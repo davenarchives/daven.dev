@@ -4,8 +4,50 @@ import { motion } from "framer-motion";
 import { useTheme } from "next-themes";
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
+import { BookOpen, ChevronLeft, ChevronRight, Globe, Layers, LayoutGrid, MessageSquare } from "lucide-react";
 import { VerticalTimeline, VerticalTimelineElement } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
+
+const EXP_PILL_TONES = {
+  sky: {
+    pill: "bg-sky-100/90 text-sky-900 hover:bg-sky-200/80",
+    icon: "text-sky-600",
+  },
+  violet: {
+    pill: "bg-violet-100/90 text-violet-900 hover:bg-violet-200/80",
+    icon: "text-violet-600",
+  },
+  mint: {
+    pill: "bg-emerald-100/90 text-emerald-900 hover:bg-emerald-200/80",
+    icon: "text-emerald-600",
+  },
+} as const;
+
+function ExpPill({
+  href,
+  tone,
+  icon,
+  children,
+}: {
+  href: string;
+  tone: keyof typeof EXP_PILL_TONES;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  const styles = EXP_PILL_TONES[tone];
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center gap-1.5 px-2.5 py-[2px] rounded-full text-[14px] lg:text-[15px] font-medium leading-snug align-baseline whitespace-nowrap transition-colors ${styles.pill}`}
+    >
+      <span className={`flex items-center ${styles.icon}`}>{icon}</span>
+      <span>{children}</span>
+    </a>
+  );
+}
 
 const experiences = [
   {
@@ -17,14 +59,13 @@ const experiences = [
         subtitle: (
           <>
             UI/UX & Frontend Lead for{" "}
-            <a
+            <ExpPill
               href="https://anonywall-ph.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-dashed underline-offset-4 hover:text-[#91BEE6] dark:hover:text-[#aec5df] transition-colors duration-300"
+              tone="sky"
+              icon={<MessageSquare className="w-3.5 h-3.5" />}
             >
               Anonywall
-            </a>
+            </ExpPill>
           </>
         ),
         bullet: "Engineered a minimalist, secure interface using modern web frameworks to provide a safe space for student expression."
@@ -33,14 +74,13 @@ const experiences = [
         subtitle: (
           <>
             UI/UX & Frontend Lead for{" "}
-            <a
+            <ExpPill
               href="https://www.figma.com/design/sEKkWrxy95dqjIMffPbYnq/SERBISURE-MOBILE?node-id=0-1&t=Ah4jNUSDAcPVA7kT-1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-dashed underline-offset-4 hover:text-[#91BEE6] dark:hover:text-[#aec5df] transition-colors duration-300"
+              tone="sky"
+              icon={<Layers className="w-3.5 h-3.5" />}
             >
               SerbiSure
-            </a>{" "}
+            </ExpPill>{" "}
             (CAPSTONE)
           </>
         ),
@@ -48,19 +88,22 @@ const experiences = [
       }
     ],
     card: {
-      color: "bg-[#91BEE6] dark:bg-[#aec5df]", // Pastel blue like reference
+      color: "bg-[#91BEE6]", // Pastel blue like reference
       items: [
         {
           desc: "Post your unsaid thoughts embedded with music",
-          image: "/assets/experience/anonywall-1.png"
+          image: "/assets/experience/anonywall-1.png",
+          url: "anonywall-ph.vercel.app"
         },
         {
           desc: "Discover specialized boards for any topic",
-          image: "/assets/experience/anonywall-2.png"
+          image: "/assets/experience/anonywall-2.png",
+          url: "anonywall-ph.vercel.app/boards"
         },
         {
           desc: "Prototyped onboarding for recruitment platform",
-          image: "/assets/experience/serbisure.png"
+          image: "/assets/experience/serbisure.png",
+          url: "figma.com/serbisure"
         }
       ]
     }
@@ -73,14 +116,13 @@ const experiences = [
       {
         subtitle: (
           <>
-            <a
+            <ExpPill
               href="https://siteustp.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-dashed underline-offset-4 hover:text-[#C4B5FD] dark:hover:text-[#b5adc6] transition-colors duration-300"
+              tone="violet"
+              icon={<Globe className="w-3.5 h-3.5" />}
             >
               SITE Website
-            </a>{" "}
+            </ExpPill>{" "}
             Project Head
           </>
         ),
@@ -92,19 +134,22 @@ const experiences = [
       }
     ],
     card: {
-      color: "bg-[#C4B5FD] dark:bg-[#b5adc6]", // Pastel purple
+      color: "bg-[#C4B5FD]", // Pastel purple
       items: [
         {
           desc: "Leading the development of the official IT portal",
-          image: "/assets/experience/site-hero.png"
+          image: "/assets/experience/site-hero.png",
+          url: "siteustp.vercel.app"
         },
         {
           desc: "Building dynamic news and announcement hubs",
-          image: "/assets/experience/site-news.png"
+          image: "/assets/experience/site-news.png",
+          url: "siteustp.vercel.app/news"
         },
         {
           desc: "Coordinating the HACK-IT-ON 2026 tech event",
           image: "/assets/experience/site-hackathon.png",
+          url: "hack-it-on-2026",
           hotspots: [
             { name: "James", left: "19%", top: "35%", color: "bg-[#FFB3BA]", border: "border-t-[#FFB3BA]" },
             { name: "Me", left: "29%", top: "32%", color: "bg-[#BAE1FF]", border: "border-t-[#BAE1FF]" },
@@ -128,14 +173,13 @@ const experiences = [
         subtitle: (
           <>
             UI/UX Designer for{" "}
-            <a
+            <ExpPill
               href="https://www.figma.com/design/OBjPk2uhfaCAXh0T4X2bE5/Barangay-Connect?node-id=0-1&t=jB9cJKsWJtxRfdp6-1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-dashed underline-offset-4 hover:text-[#A7F3D0] dark:hover:text-[#b0c8bd] transition-colors duration-300"
+              tone="mint"
+              icon={<LayoutGrid className="w-3.5 h-3.5" />}
             >
               Barangay Connect
-            </a>
+            </ExpPill>
           </>
         ),
         bullet: "Designed a commissioned UI/UX prototype for Barangay Connect, a barangay management system in Figma."
@@ -144,33 +188,35 @@ const experiences = [
         subtitle: (
           <>
             Frontend UI Developer for{" "}
-            <a
+            <ExpPill
               href="https://www.figma.com/design/71PZkiXe8DhfrhFMd1XrAC/EDIARY?node-id=309-2&t=pnkbD9WrtLMEfFqc-1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-dashed underline-offset-4 hover:text-[#A7F3D0] dark:hover:text-[#b0c8bd] transition-colors duration-300"
+              tone="mint"
+              icon={<BookOpen className="w-3.5 h-3.5" />}
             >
               eDiary
-            </a>
+            </ExpPill>
           </>
         ),
         bullet: "Programmed a responsive mobile frontend using React Native and Expo to deliver an interactive personal logging app."
       }
     ],
     card: {
-      color: "bg-[#A7F3D0] dark:bg-[#b0c8bd]", // Pastel green
+      color: "bg-[#A7F3D0]", // Pastel green
       items: [
         {
           desc: "Designed Barangay Connect announcement portals",
-          image: "/assets/experience/barangay-announcements.png"
+          image: "/assets/experience/barangay-announcements.png",
+          url: "figma.com/barangay-connect"
         },
         {
           desc: "Prototyped Local Business Listing directories",
-          image: "/assets/experience/barangay-listings.png"
+          image: "/assets/experience/barangay-listings.png",
+          url: "figma.com/barangay-connect"
         },
         {
           desc: "Developed the eDiary mobile frontend with Expo",
-          image: "/assets/experience/ediary.png"
+          image: "/assets/experience/ediary.png",
+          url: "ediary.app"
         }
       ]
     }
@@ -198,7 +244,7 @@ export function Experience() {
           const index = parseInt(entry.target.getAttribute("data-index") || "0", 10);
           visibilityRatios.set(index, entry.isIntersecting ? entry.intersectionRatio : 0);
         });
-        
+
         let maxVisible = 0;
         let mostVisibleIndex = activeSection;
 
@@ -210,7 +256,7 @@ export function Experience() {
             mostVisibleIndex = index;
           }
         });
-        
+
         if (maxVisible > 0 && mostVisibleIndex !== activeSection) {
           setActiveSection(mostVisibleIndex);
         }
@@ -241,134 +287,174 @@ export function Experience() {
   };
 
   return (
-    <div className="max-w-[1300px] mx-auto w-full px-6 lg:px-0">
-      {/* Global Centered Header (Left on Mobile) */}
-      <motion.h2 
+    <div className="max-w-[1200px] mx-auto w-full">
+      {/* Global Centered Header */}
+      <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="font-palanquin text-[32px] md:text-[40px] font-bold mb-8 lg:mb-12 text-left lg:text-center leading-none text-black dark:text-white"
+        className="font-mono text-[28px] md:text-[36px] font-bold tracking-tight mb-8 lg:mb-12 text-center leading-tight text-zinc-900 dark:text-white"
       >
         Experience
       </motion.h2>
 
-      <div className="grid lg:grid-cols-2 justify-center gap-12 lg:gap-0">
-        
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] xl:grid-cols-[440px_minmax(0,640px)] justify-center gap-10 lg:gap-12 xl:gap-28">
+
         {/* Left Column: Sticky Card (Desktop Only) */}
-        <div className="hidden lg:flex flex-col items-start relative lg:pl-4">
-          <div className="sticky top-[calc(50svh-240px)] z-10 w-[480px] h-[480px]">
-          <motion.div 
-            key={activeSection}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className={`w-full h-full rounded-3xl p-8 flex flex-col justify-between ${activeData.card.color} transition-colors duration-500 overflow-hidden`}
-          >
-            {hasImages ? (
-              <div className="relative w-full h-full flex flex-col justify-between pb-4">
-                {/* Title Area - Aligned to top */}
-                <div className="mb-4 flex justify-start px-2 text-left">
-                  <motion.h4 
-                    key={currentImageIndex}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="font-palanquin font-bold text-[28px] leading-[1.1] text-black dark:text-white"
-                  >
-                    {activeData.card.items[currentImageIndex]?.desc}
-                  </motion.h4>
-                </div>
+        <div className="hidden lg:flex flex-col items-start relative">
+          <div className="sticky top-[max(96px,calc(50svh-220px))] z-10 w-full max-w-[400px] xl:max-w-[440px] aspect-square">
+            <motion.div
+              key={activeSection}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className={`w-full h-full rounded-3xl p-8 flex flex-col justify-between ${activeData.card.color} transition-colors duration-500 overflow-hidden`}
+            >
+              {hasImages ? (
+                <div className="relative w-full h-full flex flex-col justify-between pb-4">
+                  {/* Title Area - Aligned to top */}
+                  <div className="mb-4 flex justify-start px-2 text-left">
+                    <motion.h4
+                      key={currentImageIndex}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="font-mono font-bold tracking-tight text-[20px] lg:text-[22px] leading-[1.25] text-zinc-900"
+                    >
+                      {activeData.card.items[currentImageIndex]?.desc}
+                    </motion.h4>
+                  </div>
 
-                {/* Carousel Area - Stacked Effect */}
-                <div className="relative w-full flex-1 px-2 flex items-start pt-2 justify-center">
-                  <div className="relative w-full aspect-video">
-                    {activeData.card.items.map((item, i) => {
-                      const numItems = activeData.card.items.length;
-                      // Calculate distance from active index (0 is active, 1 is next, etc.)
-                      const diff = (i - currentImageIndex + numItems) % numItems;
-                      const isActive = diff === 0;
+                  {/* Carousel Area - Stacked Effect */}
+                  <div className="relative w-full flex-1 px-2 flex items-start pt-2 justify-center">
+                    <div className="relative w-full aspect-[16/10]">
+                      {activeData.card.items.map((item, i) => {
+                        const numItems = activeData.card.items.length;
+                        // Calculate distance from active index (0 is active, 1 is next, etc.)
+                        const diff = (i - currentImageIndex + numItems) % numItems;
+                        const isActive = diff === 0;
 
-                      return (
-                        <motion.div
-                          key={i}
-                          drag={isActive ? "x" : false}
-                          dragConstraints={{ left: 0, right: 0 }}
-                          onDragEnd={(e, { offset }) => {
-                            if (offset.x < -50) setCurrentImageIndex((prev) => (prev + 1) % numItems);
-                            if (offset.x > 50) setCurrentImageIndex((prev) => (prev - 1 + numItems) % numItems);
-                          }}
-                          onClick={() => {
-                            if (isActive && (item as any).link) {
-                              window.open((item as any).link, '_blank');
-                            }
-                          }}
-                          animate={{
-                            zIndex: numItems - diff,
-                            scale: 1 - diff * 0.05,
-                            x: 0,
-                            y: diff * 15,
-                            opacity: 1 - diff * 0.15,
-                          }}
-                          transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                          className={`absolute inset-0 rounded-xl overflow-hidden ${isActive ? ((item as any).link ? 'cursor-pointer active:cursor-grabbing' : 'cursor-grab active:cursor-grabbing') : 'pointer-events-none'}`}
-                        >
-                          {item.image ? (
-                            <>
-                              <Image 
-                                src={item.image} 
-                                alt="Project Highlight"
-                                fill
-                                className="object-cover object-top"
-                                draggable={false}
-                              />
-                              {(item as any).hotspots && (item as any).hotspots.map((spot: any, idx: number) => (
-                                <div 
-                                  key={idx}
-                                  className="absolute w-[8%] h-[15%] group cursor-crosshair z-20"
-                                  style={{ left: `calc(${spot.left} - 4%)`, top: `calc(${spot.top} - 7.5%)` }}
+                        return (
+                          <motion.div
+                            key={i}
+                            drag={isActive ? "x" : false}
+                            dragConstraints={{ left: 0, right: 0 }}
+                            onDragEnd={(e, { offset }) => {
+                              if (offset.x < -50) setCurrentImageIndex((prev) => (prev + 1) % numItems);
+                              if (offset.x > 50) setCurrentImageIndex((prev) => (prev - 1 + numItems) % numItems);
+                            }}
+                            onClick={() => {
+                              if (isActive && (item as any).link) {
+                                window.open((item as any).link, '_blank');
+                              }
+                            }}
+                            animate={{
+                              zIndex: numItems - diff,
+                              scale: 1 - diff * 0.05,
+                              x: 0,
+                              y: diff * 15,
+                              opacity: 1 - diff * 0.15,
+                            }}
+                            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                            className={`absolute inset-0 flex flex-col rounded-xl overflow-hidden bg-white dark:bg-zinc-900 shadow-md ${isActive ? ((item as any).link ? 'cursor-pointer active:cursor-grabbing' : 'cursor-grab active:cursor-grabbing') : 'pointer-events-none'}`}
+                          >
+                            {/* macOS Window Chrome */}
+                            <div className="h-7 px-3 flex items-center gap-2.5 bg-zinc-100/95 dark:bg-zinc-800/95 shrink-0">
+                              <div className="flex items-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                              </div>
+                              <div className="px-2.5 py-0.5 rounded-full bg-white dark:bg-zinc-900/90 text-[10px] font-mono text-zinc-500 dark:text-zinc-400 truncate max-w-[200px]">
+                                {item.url}
+                              </div>
+                              <div className="ml-auto flex items-center gap-0.5">
+                                <button
+                                  type="button"
+                                  aria-label="Previous preview"
+                                  onPointerDown={(e) => e.stopPropagation()}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setCurrentImageIndex((prev) => (prev - 1 + numItems) % numItems);
+                                  }}
+                                  className="p-0.5 rounded text-zinc-500 hover:text-zinc-900 hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
                                 >
-                                  <div className={`absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 ${spot.color} text-black text-[12px] font-extrabold px-3 py-1.5 rounded-xl shadow-lg pointer-events-none whitespace-nowrap transform group-hover:-translate-y-1 scale-95 group-hover:scale-100 origin-bottom tracking-wide`}>
-                                    {spot.name}
-                                    {/* Speech Bubble Triangle Pointer */}
-                                    <div className={`absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent ${spot.border}`} />
-                                  </div>
-                                </div>
-                              ))}
-                            </>
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center">
-                              <span className="opacity-50 font-bold">Image soon</span>
+                                  <ChevronLeft className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  aria-label="Next preview"
+                                  onPointerDown={(e) => e.stopPropagation()}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setCurrentImageIndex((prev) => (prev + 1) % numItems);
+                                  }}
+                                  className="p-0.5 rounded text-zinc-500 hover:text-zinc-900 hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
+                                >
+                                  <ChevronRight className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
                             </div>
-                          )}
-                        </motion.div>
-                      );
-                    })}
+
+                            <div className="relative flex-1 w-full overflow-hidden">
+                              {item.image ? (
+                                <>
+                                  <Image
+                                    src={item.image}
+                                    alt="Project Highlight"
+                                    fill
+                                    className="object-cover object-top"
+                                    draggable={false}
+                                  />
+                                  {(item as any).hotspots && (item as any).hotspots.map((spot: any, idx: number) => (
+                                    <div
+                                      key={idx}
+                                      className="absolute w-[8%] h-[15%] group cursor-crosshair z-20"
+                                      style={{ left: `calc(${spot.left} - 4%)`, top: `calc(${spot.top} - 7.5%)` }}
+                                    >
+                                      <div className={`absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 ${spot.color} text-black text-[12px] font-extrabold px-3 py-1.5 rounded-xl shadow-lg pointer-events-none whitespace-nowrap transform group-hover:-translate-y-1 scale-95 group-hover:scale-100 origin-bottom tracking-wide`}>
+                                        {spot.name}
+                                        {/* Speech Bubble Triangle Pointer */}
+                                        <div className={`absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent ${spot.border}`} />
+                                      </div>
+                                    </div>
+                                  ))}
+                                </>
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center">
+                                  <span className="opacity-50 font-bold">Image soon</span>
+                                </div>
+                              )}
+                            </div>
+                          </motion.div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Dots indicator - Moved below the stack */}
+                  <div className="mt-12 flex justify-center gap-2">
+                    {activeData.card.items.map((_, i) => (
+                      <button
+                        key={i}
+                        onClick={() => setCurrentImageIndex(i)}
+                        className={`h-2 rounded-full transition-all duration-300 ${i === currentImageIndex ? "w-6 bg-black dark:bg-white" : "w-2 bg-black/30 dark:bg-white/30 hover:bg-black/50"}`}
+                      />
+                    ))}
                   </div>
                 </div>
-
-                {/* Dots indicator - Moved below the stack */}
-                <div className="mt-12 flex justify-center gap-2">
-                  {activeData.card.items.map((_, i) => (
-                    <button 
-                      key={i} 
-                      onClick={() => setCurrentImageIndex(i)}
-                      className={`h-2 rounded-full transition-all duration-300 ${i === currentImageIndex ? "w-6 bg-black dark:bg-white" : "w-2 bg-black/30 dark:bg-white/30 hover:bg-black/50"}`}
-                    />
-                  ))}
+              ) : (
+                <div className="w-full h-full flex flex-col">
+                  <h4 className="font-mono font-bold tracking-tight text-[22px] leading-[1.25] text-zinc-900 dark:text-white mb-6">
+                    {activeData.card.items[0].desc}
+                  </h4>
+                  <div className="w-full flex-1 rounded-xl bg-black/10 dark:bg-black/20 flex items-center justify-center">
+                    <span className="text-sm font-bold opacity-50 text-black dark:text-white">More previews soon</span>
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <div className="w-full h-full flex flex-col">
-                <h4 className="font-palanquin font-bold text-[28px] leading-[1.1] text-black dark:text-white mb-6">
-                  {activeData.card.items[0].desc}
-                </h4>
-                <div className="w-full flex-1 rounded-xl bg-black/10 dark:bg-black/20 flex items-center justify-center">
-                  <span className="text-sm font-bold opacity-50 text-black dark:text-white">More previews soon</span>
-                </div>
-              </div>
-            )}
-          </motion.div>
-        </div>
+              )}
+            </motion.div>
+          </div>
         </div>
 
         {/* Right Column: Experience Timeline */}
@@ -378,9 +464,9 @@ export function Experience() {
               {experiences.map((exp, index) => {
                 const isActive = index === activeSection;
                 const theme = [
-                  { hex: "#91BEE6", darkHex: "#aec5df", textClass: "text-[#91BEE6] dark:text-[#aec5df]" },
-                  { hex: "#C4B5FD", darkHex: "#b5adc6", textClass: "text-[#C4B5FD] dark:text-[#b5adc6]" },
-                  { hex: "#A7F3D0", darkHex: "#b0c8bd", textClass: "text-[#A7F3D0] dark:text-[#b0c8bd]" }
+                  { hex: "#91BEE6", darkHex: "#aec5df", textClass: "text-sky-700 dark:text-[#aec5df]" },
+                  { hex: "#C4B5FD", darkHex: "#b5adc6", textClass: "text-violet-700 dark:text-[#b5adc6]" },
+                  { hex: "#A7F3D0", darkHex: "#b0c8bd", textClass: "text-emerald-700 dark:text-[#b0c8bd]" }
                 ][index];
                 const activeColor = isDarkMode ? theme.darkHex : theme.hex;
 
@@ -388,13 +474,13 @@ export function Experience() {
                   <div key={index} data-index={index} className="experience-item">
                     <VerticalTimelineElement
                       className={`transition-all duration-500 ${isActive ? "opacity-100" : "opacity-30 grayscale blur-[1px]"}`}
-                      contentStyle={{ 
-                        background: 'transparent', 
+                      contentStyle={{
+                        background: 'transparent',
                         boxShadow: 'none',
                         padding: '0 0 2rem 0'
                       }}
                       contentArrowStyle={{ display: 'none' }}
-                      iconStyle={{ 
+                      iconStyle={{
                         background: isActive ? activeColor : '#d1d5db',
                         boxShadow: isActive ? `0 0 0 4px ${activeColor}33` : '0 0 0 4px rgba(209, 213, 219, 0.2)',
                         width: '16px',
@@ -407,32 +493,32 @@ export function Experience() {
                     >
                       <div className="flex-1 relative">
                         {/* Desktop Year */}
-                        <div className="hidden lg:block absolute right-[calc(100%+80px)] w-[120px] text-right top-[16px]">
+                        <div className="hidden xl:block absolute right-[calc(100%+76px)] w-[84px] text-right top-[16px]">
                           {exp.year.split("-").map((part, i) => (
-                            <span key={i} className={`block font-bold text-[12px] leading-tight transition-colors ${isActive ? "text-black dark:text-white" : "text-gray-500"}`}>
+                            <span key={i} className={`block font-mono font-semibold text-[12px] leading-tight transition-colors ${isActive ? "text-zinc-900 dark:text-white" : "text-zinc-500"}`}>
                               {i > 0 ? `- ${part}` : part}
                             </span>
                           ))}
                         </div>
-                        
-                        {/* Mobile Year */}
-                        <div className="lg:hidden mb-2">
-                          <span className={`font-bold text-[12px] ${isActive ? "text-black dark:text-white" : "text-gray-500"}`}>
+
+                        {/* Mobile & Compact Desktop Year */}
+                        <div className="xl:hidden mb-2">
+                          <span className={`font-mono font-semibold text-[12px] ${isActive ? "text-zinc-900 dark:text-white" : "text-zinc-500"}`}>
                             {exp.year.replace("-", " - ")}
                           </span>
                         </div>
 
-                        <h3 className={`font-palanquin text-[24px] lg:text-[28px] font-bold mb-3 leading-tight transition-colors ${isActive ? theme.textClass : "text-gray-400 dark:text-gray-600"}`}>
+                        <h3 className={`font-mono text-[20px] lg:text-[24px] font-bold tracking-tight mb-3 leading-snug transition-colors ${isActive ? theme.textClass : "text-zinc-400 dark:text-zinc-600"}`}>
                           {exp.title}
                         </h3>
-                        
+
                         <div className="space-y-6">
                           {exp.roles.map((role, rIndex) => (
                             <div key={rIndex}>
-                              <h4 className={`font-roboto text-[16px] lg:text-[18px] font-bold mb-2 italic ${isActive ? "text-black dark:text-white" : "text-gray-500 dark:text-gray-500"}`}>
+                              <h4 className={`font-sans text-[15px] lg:text-[16px] font-semibold mb-1.5 ${isActive ? "text-zinc-900 dark:text-white" : "text-zinc-500 dark:text-zinc-500"}`}>
                                 {role.subtitle}
                               </h4>
-                              <p className={`font-roboto text-[14px] lg:text-[15px] font-medium leading-relaxed ${isActive ? "text-gray-700 dark:text-gray-300" : "text-gray-500 dark:text-gray-600"}`}>
+                              <p className={`font-sans text-[14px] lg:text-[15px] leading-relaxed ${isActive ? "text-zinc-600 dark:text-zinc-300" : "text-zinc-500 dark:text-zinc-600"}`}>
                                 • {role.bullet}
                               </p>
                             </div>
@@ -442,21 +528,21 @@ export function Experience() {
 
                       {/* Mobile Card (Matching Web Design) */}
                       {isActive && (
-                        <motion.div 
+                        <motion.div
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
-                          className={`lg:hidden mt-8 w-full aspect-square rounded-3xl p-5 flex flex-col justify-between shadow-sm overflow-hidden ${exp.card.color}`}
+                          className={`lg:hidden mt-6 w-full max-w-[460px] aspect-square rounded-3xl p-5 flex flex-col justify-between shadow-sm overflow-hidden ${exp.card.color}`}
                         >
                           {exp.card.items.length > 0 ? (
                             <div className="relative w-full h-full flex flex-col justify-between pb-2">
                               {/* Title Area */}
                               <div className="mb-4 flex justify-start px-1 text-left">
-                                <motion.h4 
+                                <motion.h4
                                   key={currentImageIndex}
                                   initial={{ opacity: 0, y: 10 }}
                                   animate={{ opacity: 1, y: 0 }}
                                   transition={{ duration: 0.3 }}
-                                  className="font-palanquin font-bold text-[16px] sm:text-[24px] leading-[1.2] text-black dark:text-white line-clamp-2"
+                                  className="font-mono font-bold tracking-tight text-[15px] sm:text-[20px] leading-[1.25] text-zinc-900 line-clamp-2"
                                 >
                                   {exp.card.items[currentImageIndex]?.desc}
                                 </motion.h4>
@@ -464,7 +550,7 @@ export function Experience() {
 
                               {/* Carousel Area */}
                               <div className="relative w-full flex-1 px-1 flex items-start pt-2 justify-center">
-                                <div className="relative w-full aspect-video">
+                                <div className="relative w-full aspect-[16/10]">
                                   {exp.card.items.map((item, i) => {
                                     const numItems = exp.card.items.length;
                                     const diff = (i - currentImageIndex + numItems) % numItems;
@@ -492,21 +578,61 @@ export function Experience() {
                                           opacity: 1 - diff * 0.15,
                                         }}
                                         transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                                        className={`absolute inset-0 rounded-xl overflow-hidden ${isActiveCard ? ((item as any).link ? 'cursor-pointer active:cursor-grabbing' : 'cursor-grab active:cursor-grabbing') : 'pointer-events-none'}`}
+                                        className={`absolute inset-0 flex flex-col rounded-xl overflow-hidden bg-white dark:bg-zinc-900 shadow-md ${isActiveCard ? ((item as any).link ? 'cursor-pointer active:cursor-grabbing' : 'cursor-grab active:cursor-grabbing') : 'pointer-events-none'}`}
                                       >
-                                        {item.image ? (
-                                          <Image 
-                                            src={item.image} 
-                                            alt="Project Highlight"
-                                            fill
-                                            className="object-cover object-top"
-                                            draggable={false}
-                                          />
-                                        ) : (
-                                          <div className="w-full h-full flex items-center justify-center">
-                                            <span className="opacity-50 font-bold">Image soon</span>
+                                        {/* macOS Window Chrome */}
+                                        <div className="h-6 px-2.5 flex items-center gap-2 bg-zinc-100/95 dark:bg-zinc-800/95 shrink-0">
+                                          <div className="flex items-center gap-1">
+                                            <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
+                                            <span className="w-2 h-2 rounded-full bg-[#ffbd2e]" />
+                                            <span className="w-2 h-2 rounded-full bg-[#27c93f]" />
                                           </div>
-                                        )}
+                                          <div className="px-2 py-0.5 rounded-full bg-white dark:bg-zinc-900/90 text-[9px] font-mono text-zinc-500 dark:text-zinc-400 truncate max-w-[140px]">
+                                            {item.url}
+                                          </div>
+                                          <div className="ml-auto flex items-center gap-0.5">
+                                            <button
+                                              type="button"
+                                              aria-label="Previous preview"
+                                              onPointerDown={(e) => e.stopPropagation()}
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                setCurrentImageIndex((prev) => (prev - 1 + numItems) % numItems);
+                                              }}
+                                              className="p-0.5 rounded text-zinc-500 hover:text-zinc-900 hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
+                                            >
+                                              <ChevronLeft className="w-3 h-3" />
+                                            </button>
+                                            <button
+                                              type="button"
+                                              aria-label="Next preview"
+                                              onPointerDown={(e) => e.stopPropagation()}
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                setCurrentImageIndex((prev) => (prev + 1) % numItems);
+                                              }}
+                                              className="p-0.5 rounded text-zinc-500 hover:text-zinc-900 hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
+                                            >
+                                              <ChevronRight className="w-3 h-3" />
+                                            </button>
+                                          </div>
+                                        </div>
+
+                                        <div className="relative flex-1 w-full overflow-hidden">
+                                          {item.image ? (
+                                            <Image
+                                              src={item.image}
+                                              alt="Project Highlight"
+                                              fill
+                                              className="object-cover object-top"
+                                              draggable={false}
+                                            />
+                                          ) : (
+                                            <div className="w-full h-full flex items-center justify-center">
+                                              <span className="opacity-50 font-bold">Image soon</span>
+                                            </div>
+                                          )}
+                                        </div>
                                       </motion.div>
                                     );
                                   })}
@@ -516,8 +642,8 @@ export function Experience() {
                               {/* Dots indicator */}
                               <div className="mt-6 flex justify-center gap-2">
                                 {exp.card.items.map((_, i) => (
-                                  <button 
-                                    key={i} 
+                                  <button
+                                    key={i}
                                     onClick={() => setCurrentImageIndex(i)}
                                     className={`h-2 rounded-full transition-all duration-300 ${i === currentImageIndex ? "w-6 bg-black dark:bg-white" : "w-2 bg-black/30 dark:bg-white/30 hover:bg-black/50"}`}
                                   />
@@ -526,7 +652,7 @@ export function Experience() {
                             </div>
                           ) : (
                             <div className="w-full h-full flex flex-col">
-                              <h4 className="font-palanquin font-bold text-[20px] sm:text-[24px] leading-[1.1] text-black dark:text-white mb-6">
+                              <h4 className="font-mono font-bold tracking-tight text-[18px] sm:text-[20px] leading-[1.2] text-zinc-900 dark:text-white mb-6">
                                 {exp.card.items[0]?.desc}
                               </h4>
                               <div className="w-full flex-1 rounded-xl bg-black/10 dark:bg-black/20 flex items-center justify-center">

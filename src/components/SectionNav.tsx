@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { motion, AnimatePresence, animate } from "framer-motion";
+import { motion, animate } from "framer-motion";
 
 const sections = [
   { id: "hero", label: "Intro" },
   { id: "experience", label: "Experience" },
   { id: "tools-section", label: "Tools" },
   { id: "projects", label: "Projects" },
+  { id: "contributions", label: "GitHub" },
 ];
 
 export function SectionNav() {
   const [activeSection, setActiveSection] = useState("hero");
-  const [direction, setDirection] = useState(1);
   const prevIndexRef = useRef(0);
   const isScrollingRef = useRef(false);
 
@@ -27,27 +27,34 @@ export function SectionNav() {
           let maxVisibleHeight = 0;
           let mostVisibleId = "";
 
-          sections.forEach(({ id }) => {
-            const element = document.getElementById(id);
-            if (element) {
-              const rect = element.getBoundingClientRect();
-              
-              // Calculate exactly how many vertical pixels of this section are currently visible on screen
-              const topVisible = Math.max(0, rect.top);
-              const bottomVisible = Math.min(window.innerHeight, rect.bottom);
-              const visibleHeight = Math.max(0, bottomVisible - topVisible);
+          const atBottom =
+            window.scrollY + window.innerHeight >=
+            document.documentElement.scrollHeight - 40;
 
-              if (visibleHeight > maxVisibleHeight) {
-                maxVisibleHeight = visibleHeight;
-                mostVisibleId = id;
+          if (atBottom) {
+            mostVisibleId = sections[sections.length - 1].id;
+          } else {
+            sections.forEach(({ id }) => {
+              const element = document.getElementById(id);
+              if (element) {
+                const rect = element.getBoundingClientRect();
+
+                // Calculate exactly how many vertical pixels of this section are currently visible on screen
+                const topVisible = Math.max(0, rect.top);
+                const bottomVisible = Math.min(window.innerHeight, rect.bottom);
+                const visibleHeight = Math.max(0, bottomVisible - topVisible);
+
+                if (visibleHeight > maxVisibleHeight) {
+                  maxVisibleHeight = visibleHeight;
+                  mostVisibleId = id;
+                }
               }
-            }
-          });
+            });
+          }
 
           if (mostVisibleId) {
             const newIndex = sections.findIndex(s => s.id === mostVisibleId);
             if (newIndex !== prevIndexRef.current && newIndex !== -1) {
-              setDirection(newIndex > prevIndexRef.current ? 1 : -1);
               prevIndexRef.current = newIndex;
               setActiveSection(mostVisibleId);
             }
@@ -72,13 +79,18 @@ export function SectionNav() {
 
     const newIndex = sections.findIndex(s => s.id === id);
     if (newIndex !== prevIndexRef.current) {
-      setDirection(newIndex > prevIndexRef.current ? 1 : -1);
       prevIndexRef.current = newIndex;
       setActiveSection(id);
     }
     
     isScrollingRef.current = true;
-    const offsetTop = id === "hero" ? 0 : element.getBoundingClientRect().top + window.scrollY;
+    const maxScroll = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+    const rawOffsetTop =
+      id === "hero" ? 0 : element.getBoundingClientRect().top + window.scrollY;
+    const offsetTop = Math.min(rawOffsetTop, maxScroll);
 
     // Fast, snappy scroll matching Legwork's 400-600ms feel
     animate(window.scrollY, offsetTop, {
@@ -151,7 +163,9 @@ export function SectionNav() {
         })}
       </div>
 
-      <span className="text-[14px] font-mono font-medium text-black dark:text-white">04</span>
+      <span className="text-[14px] font-mono font-medium text-black dark:text-white">
+        0{sections.length}
+      </span>
     </div>
   );
 }

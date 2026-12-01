@@ -67,18 +67,24 @@ export function Tools() {
     }
   ];
 
+  const managementTones = [
+    "bg-sky-100/90 text-sky-900",
+    "bg-violet-100/90 text-violet-900",
+    "bg-emerald-100/90 text-emerald-900",
+  ];
+
   return (
-    <div className="w-full overflow-hidden">
+    <div className="w-full overflow-visible">
       <motion.h2 
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="font-palanquin text-[32px] md:text-[40px] font-bold mb-12 text-center leading-none text-black dark:text-white"
+        className="font-mono text-[28px] md:text-[36px] font-bold tracking-tight mb-10 sm:mb-12 text-center leading-tight text-zinc-900 dark:text-white"
       >
         Tools
       </motion.h2>
 
-      <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-[1024px] mx-auto items-start">
+      <div className="grid sm:grid-cols-2 gap-5 lg:gap-8 max-w-[1024px] mx-auto items-start">
         {categories.map((cat, index) => (
           <motion.div
             key={index}
@@ -86,12 +92,12 @@ export function Tools() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1 }}
-            className={`p-6 md:p-8 rounded-2xl bg-black/5 dark:bg-white/5 backdrop-blur-md flex flex-col transition-colors ${index % 2 !== 0 ? 'md:mt-6' : ''}`}
+            className={`p-5 sm:p-6 md:p-8 rounded-2xl bg-zinc-100/80 dark:bg-[#17171c]/90 border border-black/5 dark:border-white/[0.09] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_32px_rgba(0,0,0,0.45)] dark:hover:border-white/15 backdrop-blur-md flex flex-col transition-colors ${index % 2 !== 0 ? 'sm:mt-6' : ''}`}
           >
-            <h3 className="text-[22px] font-bold mb-3 text-black dark:text-white">
+            <h3 className="font-mono text-[20px] font-bold tracking-tight mb-3 text-zinc-900 dark:text-white">
               {cat.title}
             </h3>
-            <p className="text-gray-600 dark:text-gray-300 text-[15px] leading-relaxed mb-6">
+            <p className="font-sans text-zinc-600 dark:text-zinc-300 text-[15px] leading-relaxed mb-6">
               {cat.desc}
             </p>
             
@@ -107,7 +113,7 @@ export function Tools() {
                      />
                      
                      {/* The Tooltip */}
-                     <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 px-3 py-1.5 bg-[#a78bfa] text-white text-[12px] font-bold rounded-lg opacity-0 group-hover/icon:opacity-100 transition-all duration-300 pointer-events-none whitespace-nowrap z-20 translate-y-2 group-hover/icon:translate-y-0 shadow-lg">
+                     <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 px-3 py-1.5 bg-[#a78bfa] text-white text-[12px] font-mono font-bold rounded-lg opacity-0 group-hover/icon:opacity-100 transition-all duration-300 pointer-events-none whitespace-nowrap z-20 translate-y-2 group-hover/icon:translate-y-0 shadow-lg">
                        {item.label}
                        <div className="absolute top-full left-1/2 -translate-x-1/2 border-[5px] border-transparent border-t-[#a78bfa]" />
                      </div>
@@ -115,11 +121,11 @@ export function Tools() {
                 ))}
               </div>
             ) : (
-              <div className="flex flex-wrap gap-3 mt-auto">
+              <div className="flex flex-wrap gap-2.5 mt-auto">
                 {cat.items.map((tag: any, i) => (
                   <span 
                     key={i} 
-                    className="px-4 py-1.5 rounded-full text-[13px] font-semibold bg-[#a78bfa] text-white shadow-sm"
+                    className={`px-3 py-1 rounded-full text-[13px] font-medium ${managementTones[i % managementTones.length]}`}
                   >
                     {tag}
                   </span>

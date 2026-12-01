@@ -52,9 +52,9 @@ export function Navbar() {
   return (
     <nav className="absolute top-0 left-0 right-0 z-50 h-[80px] bg-transparent transition-colors">
       <div className="max-w-[1440px] mx-auto h-full flex items-center justify-between px-6 lg:px-12">
-        <Link href="/" className="font-bold text-lg lg:text-xl tracking-tight flex items-baseline">
+        <Link href="/" className="font-mono font-bold text-lg lg:text-xl tracking-tight flex items-baseline">
           <span className="text-yellow-400 text-sm lg:text-base mr-1.5">{">_"}</span>
-          <span className="text-black dark:text-white transition-colors">daven</span>
+          <span className="text-zinc-900 dark:text-white transition-colors">daven</span>
           <span className="text-yellow-400">.dev</span>
         </Link>
 

@@ -4,6 +4,7 @@ import { Intro } from "@/components/Intro";
 import { Experience } from "@/components/Experience";
 import { Tools } from "@/components/Tools";
 import { Projects } from "@/components/Projects";
+import { GitHubContributions } from "@/components/GitHubContributions";
 import { Footer } from "@/components/Footer";
 import { SectionNav } from "@/components/SectionNav";
 import { SectionWrapper } from "@/components/SectionWrapper";
@@ -13,18 +14,18 @@ export default function Home() {
     <>
       <Navbar />
       <SectionNav />
-      <main className="flex-grow pt-[80px] min-h-screen">
-        <div className="px-6 flex flex-col gap-12 lg:gap-0">
+      <main className="flex-grow pt-[80px] min-h-screen overflow-x-clip">
+        <div className="px-4 sm:px-6 lg:px-8 flex flex-col">
           <section
             id="hero"
-            className="min-h-[calc(100svh-80px)] py-16 lg:py-0 flex items-center justify-center"
+            className="min-h-[calc(100svh-80px)] py-10 sm:py-14 lg:py-12 flex items-center justify-center"
           >
             <SectionWrapper>
-              <div className="max-w-[1300px] mx-auto w-full flex flex-col lg:grid lg:grid-cols-[480px_minmax(0,680px)] items-center lg:items-start justify-center gap-10 lg:gap-[70px]">
-                <div className="flex justify-center lg:justify-end relative w-full">
+              <div className="max-w-[1040px] mx-auto w-full flex flex-col lg:grid lg:grid-cols-[260px_minmax(0,620px)] items-center justify-center gap-8 lg:gap-14">
+                <div className="flex justify-center relative w-full">
                   <ProfileSidebar />
                 </div>
-                <div className="w-full max-w-[680px] flex justify-center lg:justify-start">
+                <div className="w-full max-w-[620px] flex justify-center lg:justify-start">
                   <Intro />
                 </div>
               </div>
@@ -33,7 +34,7 @@ export default function Home() {
 
           <section
             id="experience"
-            className="min-h-[calc(100svh-80px)] scroll-mt-0 pt-6 pb-32 lg:pt-6 lg:pb-[150px] flex items-start justify-center"
+            className="scroll-mt-16 py-16 sm:py-20 lg:py-28 flex items-start justify-center"
           >
             <SectionWrapper>
               <Experience />
@@ -43,7 +44,7 @@ export default function Home() {
 
         <section
           id="tools-section"
-          className="min-h-[calc(100svh-80px)] scroll-mt-0 px-6 pt-6 pb-32 lg:pt-6 lg:pb-[150px] flex items-start justify-center"
+          className="scroll-mt-16 px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-28 flex items-start justify-center"
         >
           <SectionWrapper>
             <div className="max-w-[1024px] mx-auto w-full">
@@ -54,12 +55,21 @@ export default function Home() {
 
         <section
           id="projects"
-          className="min-h-[calc(100svh-80px)] scroll-mt-0 px-6 pt-6 pb-20 lg:pt-6 lg:pb-24 flex items-start justify-center"
+          className="scroll-mt-16 px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-28 flex items-start justify-center"
         >
           <SectionWrapper>
             <div className="w-full">
               <Projects />
             </div>
+          </SectionWrapper>
+        </section>
+
+        <section
+          id="contributions"
+          className="scroll-mt-16 px-4 sm:px-6 lg:px-8 pt-2 pb-16 sm:pb-20 lg:pb-24 flex items-start justify-center"
+        >
+          <SectionWrapper>
+            <GitHubContributions />
           </SectionWrapper>
         </section>
       </main>
