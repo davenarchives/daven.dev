@@ -33,6 +33,8 @@ const TECH_STYLES: Record<
   { pill: string; slug?: string; color?: string; fallback?: "cli" | "rocket" | "search" }
 > = {
   React: { pill: "bg-sky-100/90 text-sky-900", slug: "react", color: "0284c7" },
+  "React Native": { pill: "bg-sky-100/90 text-sky-900", slug: "react", color: "0284c7" },
+  Expo: { pill: "bg-zinc-200/80 text-zinc-900", slug: "expo", color: "18181b" },
   TypeScript: { pill: "bg-blue-100/90 text-blue-900", slug: "typescript", color: "3178C6" },
   Tauri: { pill: "bg-amber-100/90 text-amber-900", slug: "tauri", color: "d97706" },
   Capacitor: { pill: "bg-sky-100/90 text-sky-900", slug: "capacitor", color: "119EFF" },
@@ -111,6 +113,17 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
 ];
 
 const MORE_PROJECTS: ArchiveProject[] = [
+  {
+    title: "UniGuide",
+    category: "Google DevFest · AI student companion",
+    desc: "Built as a Google DevFest hackathon entry — an offline-first AI school companion with study tools, schedules, and on-device assistance for students.",
+    year: "2026",
+    icon: "/assets/projects/uniguide-icon.jpg",
+    cover: "/assets/projects/uniguide-bg-v2.jpg",
+    link: "https://tryuniguide.vercel.app",
+    github: "https://github.com/TeamOnlyPrompts/UniGuide-Mobile",
+    stack: ["React Native", "Expo", "TypeScript", "Firebase"],
+  },
   {
     title: "Yorumi CLI",
     category: "CLI · Terminal anime streamer",

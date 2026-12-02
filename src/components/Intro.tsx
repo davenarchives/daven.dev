@@ -1,6 +1,6 @@
 "use client";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { Code2, Layers, MapPin, Monitor, PencilLine, Server, Smartphone, Sparkles, Terminal } from "lucide-react";
+import { Code2, Layers, MapPin, Monitor, Server, Smartphone, Sparkles } from "lucide-react";
 import { Github01Icon, Facebook02Icon, Linkedin02Icon, MailAtSign01Icon, Csv02Icon } from "hugeicons-react";
 
 const PILL_TONES = {
@@ -15,14 +15,6 @@ const PILL_TONES = {
   mint: {
     pill: "bg-emerald-100/90 text-emerald-900",
     icon: "text-emerald-600",
-  },
-  amber: {
-    pill: "bg-amber-100/90 text-amber-900",
-    icon: "text-amber-600",
-  },
-  rose: {
-    pill: "bg-rose-100/90 text-rose-900",
-    icon: "text-rose-600",
   },
   peach: {
     pill: "bg-orange-100/90 text-orange-900",
@@ -180,9 +172,8 @@ export function Intro() {
           <p>
             I&apos;m a <BioPill tone="sky" icon={<Code2 className="w-3.5 h-3.5" />}>full-stack</BioPill> &amp;{" "}
             <BioPill tone="violet" icon={<Sparkles className="w-3.5 h-3.5" />}>UI/UX</BioPill> developer. I design and build{" "}
-            <BioPill tone="mint" icon={<Monitor className="w-3.5 h-3.5" />}>web</BioPill>,{" "}
-            <BioPill tone="peach" icon={<Smartphone className="w-3.5 h-3.5" />}>mobile apps</BioPill>, and{" "}
-            <BioPill tone="amber" icon={<Terminal className="w-3.5 h-3.5" />}>developer tools</BioPill> using{" "}
+            <BioPill tone="mint" icon={<Monitor className="w-3.5 h-3.5" />}>web</BioPill> and{" "}
+            <BioPill tone="peach" icon={<Smartphone className="w-3.5 h-3.5" />}>mobile apps</BioPill> using{" "}
             <AiToolStack /> while{" "}
             <span
               className="group relative inline-block cursor-crosshair font-semibold text-violet-500 dark:text-[#c4b5fd] transition-colors"
@@ -206,8 +197,7 @@ export function Intro() {
 
           <p>
             I care about <BioPill tone="violet" icon={<Layers className="w-3.5 h-3.5" />}>clean interfaces</BioPill> and{" "}
-            <BioPill tone="mint" icon={<Server className="w-3.5 h-3.5" />}>reliable systems</BioPill>, and I enjoy turning{" "}
-            <BioPill tone="rose" icon={<PencilLine className="w-3.5 h-3.5" />}>early concepts</BioPill> into software people genuinely use.
+            <BioPill tone="mint" icon={<Server className="w-3.5 h-3.5" />}>reliable systems</BioPill>, and I enjoy turning ideas into software people genuinely use.
           </p>
         </div>
 
